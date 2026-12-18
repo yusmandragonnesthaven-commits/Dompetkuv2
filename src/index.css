@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f2fc;
+  --bg-grad: none;
+  --cd: #ffffff;
+  --cd-blur: none;
+  --tx: #1e193b;
+  --mu: #68628c;
+  --ac: #6c4de6;
+  --ac-rgb: 108, 77, 230;
+  --ac-soft: rgba(108, 77, 230, 0.12);
+  --ac-tx: #ffffff;
+  --in: #0f8a62;
+  --out: #d6365e;
+  --warn: #d97706;
+  --ip: #ece8fb;
+  --bd: #ded8f5;
+  --sh: 0 2px 10px rgba(30, 25, 59, 0.05);
+  --sh-in: none;
+  --radius: 20px;
+  --hero-bg: var(--ac);
+  --hero-tx: var(--ac-tx);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* 1. Otomatis Dark */
+:root[data-theme="auto"].dark {
+  --bg: #11101d;
+  --cd: #1c1a2e;
+  --tx: #f1efff;
+  --mu: #9e99c7;
+  --in: #3ee0a8;
+  --out: #ff7799;
+  --warn: #fbbf24;
+  --ip: #282542;
+  --bd: #343054;
+  --sh: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --nav-bg: rgba(28, 26, 46, 0.92);
+}
+
+/* 2. iOS */
+:root[data-theme="ios"] {
+  --bg: #f2f2f7;
+  --cd: #ffffff;
+  --tx: #1c1c1e;
+  --mu: #6c6c70;
+  --in: #248a3d;
+  --out: #d70015;
+  --ip: #e5e5ea;
+  --bd: #d8d8de;
+  --sh: 0 1px 4px rgba(0, 0, 0, 0.04);
+  --radius: 16px;
+  --nav-bg: rgba(249, 249, 251, 0.86);
+  --cd-blur: blur(18px);
+}
+
+/* 3. Windows 7 Aero */
+:root[data-theme="win7"] {
+  --bg: #d9eaf8;
+  --bg-grad: linear-gradient(160deg, #cbe3f8 0%, #eaf3fc 48%, #d4e6f7 100%);
+  --cd: rgba(255, 255, 255, 0.82);
+  --cd-blur: blur(14px) saturate(140%);
+  --tx: #10243e;
+  --mu: #445d7c;
+  --in: #107c41;
+  --out: #c42b1c;
+  --ip: rgba(255, 255, 255, 0.88);
+  --bd: rgba(114, 159, 207, 0.68);
+  --sh: 0 6px 20px rgba(26, 65, 110, 0.14);
+  --sh-in: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --radius: 14px;
+  --hero-bg: linear-gradient(180deg, rgba(var(--ac-rgb), 0.92) 0%, rgba(var(--ac-rgb), 1) 100%);
+  --nav-bg: rgba(235, 244, 252, 0.86);
+}
+
+/* 4. Pastel */
+:root[data-theme="pastel"] {
+  --bg: #fdf6f0;
+  --bg-grad: radial-gradient(circle at 12% 10%, #fce8e4 0%, transparent 45%),
+    radial-gradient(circle at 88% 20%, #e8f4ef 0%, transparent 42%);
+  --cd: #ffffff;
+  --tx: #382b34;
+  --mu: #7e6b77;
+  --in: #2b8a6e;
+  --out: #c94a6a;
+  --ip: #f7ece4;
+  --bd: #ecdcd1;
+  --sh: 0 4px 14px rgba(120, 82, 74, 0.06);
+  --radius: 22px;
+  --nav-bg: rgba(255, 250, 246, 0.92);
+}
+
+/* 5. Glass */
+:root[data-theme="glass"] {
+  --bg: #dfe9f5;
+  --bg-grad: radial-gradient(circle at 15% 15%, rgba(var(--ac-rgb), 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(14, 165, 233, 0.2) 0%, transparent 48%),
+    linear-gradient(135deg, #e7eef8 0%, #f1eaf8 100%);
+  --cd: rgba(255, 255, 255, 0.62);
+  --cd-blur: blur(20px) saturate(160%);
+  --tx: #172133;
+  --mu: #4f5d75;
+  --in: #0d8a5f;
+  --out: #d1365f;
+  --ip: rgba(255, 255, 255, 0.68);
+  --bd: rgba(255, 255, 255, 0.78);
+  --sh: 0 8px 28px rgba(31, 41, 68, 0.09);
+  --sh-in: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --radius: 22px;
+  --nav-bg: rgba(255, 255, 255, 0.72);
+}
+
+/* 6. Clay */
+:root[data-theme="clay"] {
+  --bg: #e9edf4;
+  --cd: #f3f6fb;
+  --tx: #232a3b;
+  --mu: #606a82;
+  --in: #118a62;
+  --out: #d43d63;
+  --ip: #e3e8f1;
+  --bd: rgba(255, 255, 255, 0.7);
+  --sh: 8px 8px 18px rgba(160, 174, 196, 0.42), -6px -6px 14px rgba(255, 255, 255, 0.9);
+  --sh-in: inset 2px 2px 5px rgba(255, 255, 255, 0.85), inset -2px -2px 6px rgba(176, 189, 210, 0.25);
+  --radius: 24px;
+  --nav-bg: rgba(238, 242, 249, 0.94);
+}
+
+/* 7. Bento */
+:root[data-theme="bento"] {
+  --bg: #f4f4f5;
+  --cd: #ffffff;
+  --tx: #111827;
+  --mu: #52525b;
+  --in: #15803d;
+  --out: #be123c;
+  --ip: #f4f4f5;
+  --bd: #d4d4d8;
+  --sh: none;
+  --radius: 14px;
+  --nav-bg: #ffffff;
+}
+
+/* 8. Aurora */
+:root[data-theme="aurora"] {
+  --bg: #070b14;
+  --bg-grad: radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 84% 18%, rgba(var(--ac-rgb), 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.14) 0%, transparent 45%);
+  --cd: rgba(16, 24, 42, 0.84);
+  --cd-blur: blur(16px);
+  --tx: #f1f5f9;
+  --mu: #94a3b8;
+  --in: #34d399;
+  --out: #fb7185;
+  --warn: #fbbf24;
+  --ip: rgba(30, 41, 66, 0.9);
+  --bd: rgba(148, 163, 184, 0.22);
+  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --sh-in: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --radius: 20px;
+  --nav-bg: rgba(12, 18, 34, 0.88);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--tx);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.amt,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-card {
+  background: var(--cd);
+  backdrop-filter: var(--cd-blur);
+  -webkit-backdrop-filter: var(--cd-blur);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  box-shadow: var(--sh), var(--sh-in);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease;
+}
+
+:root[data-theme="bento"] .dm-card {
+  border-width: 1.5px;
+}
+
+.dm-hero {
+  background: var(--hero-bg);
+  color: var(--hero-tx);
+  border: 0;
+  box-shadow: 0 10px 28px rgba(var(--ac-rgb), 0.28), var(--sh-in);
+}
+
+.dm-input {
+  width: 100%;
+  background: var(--ip);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--tx);
+  outline: none;
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dm-input:focus {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 3px var(--ac-soft);
+}
+
+.dm-btn-primary {
+  background: var(--ac);
+  color: var(--ac-tx);
+  font-weight: 700;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 0;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+:root[data-theme="win7"] .dm-btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 48%), var(--ac);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.dm-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.dm-btn-ghost {
+  background: var(--ip);
+  color: var(--tx);
+  font-weight: 600;
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--bd);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.dm-btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.hide-amounts .amt {
+  filter: blur(8px);
+  user-select: none;
+}
+
+.dm-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--bd);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
